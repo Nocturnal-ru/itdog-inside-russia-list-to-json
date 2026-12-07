@@ -114,7 +114,8 @@
         "eu-west-1.token.awswaf.com",
         "bioinformatics.org",
         "gtdb.ecogenomic.org",
-        "hdthot.com"
+        "hdthot.com",
+        "sandpiper.qut.edu.au"
       ]
     }
   ]
