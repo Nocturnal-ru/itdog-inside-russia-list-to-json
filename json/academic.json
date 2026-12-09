@@ -1,0 +1,14 @@
+{
+  "version": 3,
+  "rules": [
+    {
+      "domain_suffix": [
+        "ebi.ac.uk",
+        "embl-communications.github.io",
+        "emblstatic.net",
+        "bio-world.com",
+        "mimuw.edu.pl"
+      ]
+    }
+  ]
+}
