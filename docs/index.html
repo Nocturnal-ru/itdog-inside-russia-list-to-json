@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="light dark">
+  <title>Nocturnal repo — Domain Checker</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow">Nocturnal repo</p>
+      <h1>Domain Checker</h1>
+      <p class="intro">Проверка доменов по локальным спискам и itdoginfo/allow-domains.</p>
+      <p id="status" role="status">Загрузка индекса…</p>
+      <details id="metadata" hidden><summary>Об индексе</summary><div id="metadata-body"></div></details>
+    </header>
+    <form id="search-form">
+      <label for="query">Домены или URL</label>
+      <textarea id="query" rows="3" maxlength="16000" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="img.clerk.com&#10;https://www.ebi.ac.uk/jdispatcher/" required></textarea>
+      <p class="muted">По одному адресу на строку или через пробел, запятую, точку с запятой. До 50 адресов.</p>
+      <div class="toolbar">
+        <button id="submit" type="submit" disabled>Проверить</button>
+        <button id="clear" type="button" class="secondary">Очистить</button>
+        <label class="toggle"><input id="show-child" type="checkbox" checked> Показывать дочерние совпадения</label>
+      </div>
+    </form>
+    <aside class="legend">
+      <span><b>Exact</b> — точное совпадение</span>
+      <span><b>Parent</b> — покрывает искомый домен</span>
+      <span><b>Child</b> — только более узкий домен</span>
+    </aside>
+    <section id="results" aria-live="polite"></section>
+    <noscript>Для поиска необходим JavaScript.</noscript>
+    <footer>Поиск выполняется в браузере. Введённые адреса не отправляются на сервер. Индекс отражает списки, а не фактическую маршрутизацию или доступность ресурсов.</footer>
+  </main>
+</body>
+</html>
