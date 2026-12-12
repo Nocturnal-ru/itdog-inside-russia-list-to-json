@@ -45,6 +45,14 @@ https://raw.githubusercontent.com/Nocturnal-ru/itdog-inside-russia-list-to-json/
 https://raw.githubusercontent.com/Nocturnal-ru/itdog-inside-russia-list-to-json/main/duplicates.lst
 ```
 
+### Domain Checker — Nocturnal repo
+
+Интерактивная проверка доменов и URL по `cats/*.lst`, `custom-rules.json`, исходным категориям и сервисам itdoginfo (`Categories/`, `Services/`, `src/`), а также отдельно по `Russia/inside-raw.lst`, `Russia/outside-raw.lst` и `Ukraine/inside-raw.lst`. Исходные файлы и агрегаты проверяются независимо. Список `cats/` индексируется целиком, в том числе категории, исключённые из сборки `custom-rules.json`.
+
+Поиск различает точные, родительские и дочерние совпадения, сохраняет источник, номер строки и комментарий, поддерживает несколько адресов за запрос. IP/CIDR и правила keyword/regexp/include не проверяются; количество пропусков указывается в метаданных. Результат не является проверкой фактической маршрутизации.
+
+После активации GitHub Pages: [Domain Checker](https://nocturnal-ru.github.io/itdog-inside-russia-list-to-json/). В **Settings → Pages → Build and deployment → Source** выберите **GitHub Actions**, затем запустите workflow **Domain checker** вручную. Индекс формируется из двух снимков репозиториев и публикуется как часть артефакта Pages ежедневно в 05:00 UTC, вручную и при изменении файлов сайта/генератора. Он не коммитится в `main`. Поиск выполняется локально в браузере, без внешних API и аналитики. Страница публичная; `noindex` — рекомендация поисковым роботам, не ограничение доступа.
+
 ### GeoIP / GeoSite для Xray/V2Ray
 
 * [`geoip_noc.dat`](geoip_noc.dat) — GeoIP-файл, собираемый из выбранных списков IPv4-подсетей `itdoginfo/allow-domains` и моих дополнительных категорий.
@@ -61,6 +69,7 @@ https://raw.githubusercontent.com/Nocturnal-ru/itdog-inside-russia-list-to-json/
 
 Актуальные скрипты находятся в [`scripts/`](scripts/):
 
+* `build_domain_index.py` — сборка поискового индекса для GitHub Pages;
 * `make_customrules.py` — сборка доменного `custom-rules.json` из `cats/`;
 * `check_ITDdomains.py` — проверка пользовательских доменов на наличие в списках itdoginfo;
 * `lst2json.py` — конвертация всех `cats/*.lst` в `json/*.json` формата sing-box;
@@ -99,6 +108,7 @@ python scripts/make_customrules.py --check
 cats/                исходные пользовательские .lst-категории
 json/                автоматически сгенерированные JSON-категории
 scripts/             актуальные Python-скрипты
+docs/                исходные файлы Domain Checker
 old/                 архив старых, больше не используемых файлов
 custom-rules.json    автоматически собранный доменный список
 delta.lst            правила, не полностью покрытые проверяемыми списками itdoginfo

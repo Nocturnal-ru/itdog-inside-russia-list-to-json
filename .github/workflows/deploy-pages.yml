@@ -1,0 +1,76 @@
+name: Domain checker
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'docs/**'
+      - 'scripts/build_domain_index.py'
+      - 'scripts/check_ITDdomains.py'
+      - '.github/workflows/deploy-pages.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'docs/**'
+      - 'scripts/build_domain_index.py'
+      - 'scripts/check_ITDdomains.py'
+      - 'tests/**'
+      - '.github/workflows/deploy-pages.yml'
+  schedule:
+    - cron: '0 5 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.event_name == 'pull_request' && github.ref || 'domain-checker-pages' }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Nocturnal repo
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Checkout upstream
+        uses: actions/checkout@v7
+        with:
+          repository: itdoginfo/allow-domains
+          ref: main
+          path: .upstream
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Test index builder and matching
+        run: |
+          python -m unittest discover -s tests
+          node --test tests/matcher.test.mjs
+      - name: Build static site
+        run: |
+          mkdir -p _site
+          cp docs/index.html docs/style.css docs/app.js docs/matcher.mjs _site/
+          python scripts/build_domain_index.py --upstream .upstream --output _site/domain-index.json
+      - name: Upload Pages artifact
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
