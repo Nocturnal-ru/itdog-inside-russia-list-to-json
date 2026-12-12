@@ -1,0 +1,15 @@
+{
+  "version": 3,
+  "rules": [
+    {
+      "domain_suffix": [
+        "zf.com",
+        "honda.com",
+        "abus.com",
+        "thegoodride.com",
+        "korg.com",
+        "ugoos.com"
+      ]
+    }
+  ]
+}

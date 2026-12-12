@@ -1,0 +1,24 @@
+{
+  "version": 3,
+  "rules": [
+    {
+      "domain_suffix": [
+        "browserleaks.com",
+        "dnsleaktest.com",
+        "nperf.com",
+        "nperf.net",
+        "ntc.rkn.quest",
+        "maptiles.ping-admin.ru",
+        "proxyium.com",
+        "astroproxy.com",
+        "proxy6.net",
+        "proxy.market",
+        "racknerdtracker.com",
+        "evps.net",
+        "bitcoinvps.cloud",
+        "instancecontrol.com",
+        "hysteria.network"
+      ]
+    }
+  ]
+}

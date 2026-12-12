@@ -1,0 +1,22 @@
+{
+  "version": 3,
+  "rules": [
+    {
+      "domain_suffix": [
+        "cdn.jsdelivr.net",
+        "cdn.craft.cloud",
+        "img.clerk.com",
+        "nexus-cdn.com",
+        "imagedelivery.net",
+        "s10251.pcdn.co",
+        "rsms.me",
+        "sharethis.com",
+        "gatekeeperconsent.com",
+        "static.addtoany.com",
+        "static.cloudflareinsights.com",
+        "eu-west-1.token.awswaf.com",
+        "datawrapper.dwcdn.net"
+      ]
+    }
+  ]
+}

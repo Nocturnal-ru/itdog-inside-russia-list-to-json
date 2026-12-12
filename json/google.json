@@ -1,0 +1,13 @@
+{
+  "version": 3,
+  "rules": [
+    {
+      "domain_suffix": [
+        "gvt1.com",
+        "1e100.net",
+        "photos.googledrive.com",
+        "video.google.com"
+      ]
+    }
+  ]
+}

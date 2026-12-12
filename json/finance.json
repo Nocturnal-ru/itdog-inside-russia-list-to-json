@@ -1,0 +1,16 @@
+{
+  "version": 3,
+  "rules": [
+    {
+      "domain_suffix": [
+        "interactivebrokers.com.hk",
+        "interactivebrokers.com",
+        "bitcoin.com",
+        "bitcoin.org",
+        "bitrefill.com",
+        "bits.media",
+        "finex.blog"
+      ]
+    }
+  ]
+}

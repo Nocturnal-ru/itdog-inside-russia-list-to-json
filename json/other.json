@@ -1,0 +1,20 @@
+{
+  "version": 3,
+  "rules": [
+    {
+      "domain_suffix": [
+        "tally.so",
+        "text-compare.com",
+        "hero-sms.com",
+        "upload.wikimedia.org",
+        "wikipedia.org",
+        "schneegans.de",
+        "korter.ge",
+        "black-book.wiki",
+        "cheburcheck.ru",
+        "app.hmbee.ru",
+        "proe.info"
+      ]
+    }
+  ]
+}

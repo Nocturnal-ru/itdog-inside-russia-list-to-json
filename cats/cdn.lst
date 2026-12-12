@@ -1,2 +1,20 @@
+# jsDelivr
 cdn.jsdelivr.net
+
+# Craft
 cdn.craft.cloud
+
+# Infrastructure — service associations to verify
+img.clerk.com
+nexus-cdn.com
+imagedelivery.net
+s10251.pcdn.co
+rsms.me
+sharethis.com
+gatekeeperconsent.com
+static.addtoany.com
+static.cloudflareinsights.com
+eu-west-1.token.awswaf.com
+
+# Datawrapper
+datawrapper.dwcdn.net
