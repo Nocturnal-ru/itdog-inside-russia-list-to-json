@@ -1,0 +1,22 @@
+{
+  "version": 3,
+  "rules": [
+    {
+      "domain_suffix": [
+        "download.copr.fedorainfracloud.org",
+        "mirrors.fedoraproject.org",
+        "codecs.fedoraproject.org",
+        "mirrors.rpmfusion.org",
+        "dl.flathub.org",
+        "awesome-android-root.org",
+        "morphe.software",
+        "openmediavault.org",
+        "projectinfinity-x.com",
+        "nothingarchive.tech",
+        "virustotal.com",
+        "libe.net",
+        "mirrorhub.lol"
+      ]
+    }
+  ]
+}

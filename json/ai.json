@@ -1,0 +1,17 @@
+{
+  "version": 3,
+  "rules": [
+    {
+      "domain_suffix": [
+        "perplexity-ai.cloudflareaccess.com",
+        "lifearchitect.ai",
+        "vals.ai",
+        "tavily.com",
+        "mavgpt.ai",
+        "kimi.ai",
+        "evolutionaryscale.ai",
+        "biohub.ai"
+      ]
+    }
+  ]
+}

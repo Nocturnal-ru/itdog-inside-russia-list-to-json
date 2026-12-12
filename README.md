@@ -8,9 +8,13 @@
 
 ### Пользовательские правила
 
-* [`custom-rules.json`](custom-rules.json) — основной список моих дополнительных правил в JSON-формате sing-box (`version: 3`).
+* [`custom-rules.json`](custom-rules.json) — автоматически собранный список моих дополнительных доменных правил в JSON-формате sing-box (`version: 3`).
 * [`cats/`](cats/) — отдельные пользовательские категории в формате `.lst`.
 * [`json/`](json/) — автоматически сгенерированные JSON-версии всех файлов из `cats/`.
+
+Источник пользовательских доменных правил — `cats/*.lst`. Редактируйте исходные списки, а не сгенерированный JSON.
+
+Списки содержат по одному домену или IP/CIDR на строку. Пустые строки разделяют группы сервисов, комментарии начинаются с `#` и занимают отдельную строку. `make_customrules.py` объединяет домены всех категорий, кроме `steam.lst`, `youtube_narrow.lst`, `mygeoipblock.lst` и `metamy.lst`. IP/CIDR игнорируются независимо от файла. `mygeositeblock.lst` включён; точные дубликаты удаляются, родительские и дочерние домены сохраняются. Результат сортируется. Самостоятельные списки и теги GeoIP/GeoSite сохраняются.
 
 Прямой URL для `custom-rules.json`:
 
@@ -53,6 +57,7 @@ https://raw.githubusercontent.com/Nocturnal-ru/itdog-inside-russia-list-to-json/
 
 Актуальные скрипты находятся в [`scripts/`](scripts/):
 
+* `make_customrules.py` — сборка доменного `custom-rules.json` из `cats/`;
 * `check_ITDdomains.py` — проверка пользовательских доменов на наличие в списках itdoginfo;
 * `lst2json.py` — конвертация всех `cats/*.lst` в `json/*.json` формата sing-box;
 * `generate_geoip.py` — сборка `geoip_noc.dat`;
@@ -64,12 +69,24 @@ https://raw.githubusercontent.com/Nocturnal-ru/itdog-inside-russia-list-to-json/
 
 Актуальные workflow находятся в [`.github/workflows/`](.github/workflows/) и автоматически:
 
+* собирают `custom-rules.json`;
 * обновляют `delta.lst` и `duplicates.lst`;
 * конвертируют `cats/*.lst` в `json/*.json`;
 * пересобирают `geoip_noc.dat`;
 * пересобирают `geosite_noc.dat`.
 
-Workflow запускаются по расписанию, а также могут быть запущены вручную через **Actions → Run workflow**.
+`convert-lst.yml` последовательно собирает `custom-rules.json`, JSON-категории и проверяет пересечения с itdoginfo (пока по точному совпадению). Запуск: при изменении исходных списков/скриптов в `main`, ежедневно в 03:00 UTC и вручную. GeoIP и GeoSite обновляются в 03:30 и 04:00 UTC соответственно. Все workflow можно запустить через **Actions → Run workflow**.
+
+Локальная проверка:
+
+```sh
+python -m unittest discover -s tests
+python scripts/make_customrules.py
+python scripts/lst2json.py
+python scripts/make_customrules.py --check
+```
+
+Сгенерированные файлы не требуется редактировать вручную.
 
 ## Структура репозитория
 
@@ -79,7 +96,7 @@ cats/                исходные пользовательские .lst-ка
 json/                автоматически сгенерированные JSON-категории
 scripts/             актуальные Python-скрипты
 old/                 архив старых, больше не используемых файлов
-custom-rules.json    основной пользовательский список
+custom-rules.json    автоматически собранный доменный список
 delta.lst            правила, отсутствующие в проверяемых списках itdoginfo
 duplicates.lst       найденные пересечения
 geoip_noc.dat        генерируемый GeoIP-файл

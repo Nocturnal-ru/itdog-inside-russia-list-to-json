@@ -1,35 +1,72 @@
-name: Convert all LST from cats to JSON
+name: Build domain lists
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'cats/**'
+      - 'scripts/make_customrules.py'
+      - 'scripts/lst2json.py'
+      - 'scripts/check_ITDdomains.py'
+      - 'tests/**'
+      - '.github/workflows/convert-lst.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'cats/**'
+      - 'scripts/**'
+      - 'tests/**'
+      - '.github/workflows/convert-lst.yml'
+      - 'custom-rules.json'
+      - 'json/**'
   schedule:
-    - cron: '0 3 * * *'   # Каждый день в 03:00 UTC
-  workflow_dispatch:        # Ручной запуск при необходимости
+    - cron: '0 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.event_name == 'pull_request' && github.ref || 'generated-files' }}
+  cancel-in-progress: false
 
 jobs:
-  convert:
+  test:
     runs-on: ubuntu-latest
-    permissions:
-      contents: write       # Нужно для git push
-
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v7
-
-      - name: Set up Python
-        uses: actions/setup-python@v7
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
+      - run: python -m unittest discover -s tests
+      - run: python scripts/make_customrules.py
+      - run: python scripts/lst2json.py
+      - run: python scripts/make_customrules.py --check
 
-      - name: Run conversion
-        run: python scripts/lst2json.py
-
-      - name: Commit and push if changed
+  publish:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - run: python scripts/make_customrules.py
+      - run: python scripts/lst2json.py
+      - run: python scripts/check_ITDdomains.py
+      - name: Commit and push generated files
         run: |
-          git config user.name  "github-actions[bot]"
+          git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add json/
-          # Коммит только если есть реальные изменения
-          git diff --staged --quiet \
-            && echo "Изменений нет, пропускаем коммит." \
-            || git commit -m "chore: update singbox JSON [$(date -u '+%Y-%m-%d %H:%M UTC')]" \
-            && git push
+          git add custom-rules.json json/ delta.lst duplicates.lst
+          if git diff --cached --quiet; then
+            echo "No changes"
+          else
+            git commit -m "chore: update generated domain lists"
+            git push
+          fi

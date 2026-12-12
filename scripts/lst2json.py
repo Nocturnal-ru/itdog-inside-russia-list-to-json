@@ -73,6 +73,7 @@ def main():
             print(f"[OK] {lst_path} -> {json_path}  (домены: {d_count}, IP/CIDR: {ip_count})")
         except Exception as e:
             print(f"[ERR] {lst_path}: {e}")
+            raise
 
 
 if __name__ == "__main__":

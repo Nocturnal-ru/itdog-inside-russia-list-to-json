@@ -1,0 +1,16 @@
+{
+  "version": 3,
+  "rules": [
+    {
+      "domain_suffix": [
+        "habrastorage.org",
+        "unian.net",
+        "rozetked.me",
+        "gecid.com",
+        "thegamer.com",
+        "rargb.to",
+        "t-ru.org"
+      ]
+    }
+  ]
+}
