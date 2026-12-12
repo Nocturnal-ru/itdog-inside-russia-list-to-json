@@ -31,8 +31,12 @@ https://raw.githubusercontent.com/Nocturnal-ru/itdog-inside-russia-list-to-json/
 
 Результат:
 
-* [`delta.lst`](delta.lst) — домены из `custom-rules.json`, которых нет в проверяемых списках itdoginfo;
-* [`duplicates.lst`](duplicates.lst) — домены, которые уже присутствуют и в `custom-rules.json`, и в проверяемых списках itdoginfo.
+* [`delta.lst`](delta.lst) — домены из `custom-rules.json`, которые не полностью покрываются правилами проверяемых списков itdoginfo;
+* [`duplicates.lst`](duplicates.lst) — домены, полностью покрываемые точным совпадением или родительским доменным суффиксом в проверяемых списках itdoginfo.
+
+Сравнение учитывает границы доменных меток: `clerk.com` покрывает `img.clerk.com`, но не `notclerk.com`. Если в upstream есть только дочерний домен (например, `exchanger.bits.media` при проверке `bits.media`), исходный домен остаётся в `delta.lst`. Суффикс с начальной точкой, например `.ua`, покрывает только поддомены. В логах Actions указываются тип совпадения (`EXACT`, `PARENT`, `CHILD`) и источник. Оба файла сохраняют формат: один домен на строку, без комментариев.
+
+Проверка не удаляет домены из `cats/` или `custom-rules.json` и не расширяет перечень источников. Результат характеризует покрытие именно двумя указанными списками, а не всеми правилами upstream. При ошибке загрузки или разбора списков существующие результаты не перезаписываются.
 
 Прямые URL:
 
@@ -75,7 +79,7 @@ https://raw.githubusercontent.com/Nocturnal-ru/itdog-inside-russia-list-to-json/
 * пересобирают `geoip_noc.dat`;
 * пересобирают `geosite_noc.dat`.
 
-`convert-lst.yml` последовательно собирает `custom-rules.json`, JSON-категории и проверяет пересечения с itdoginfo (пока по точному совпадению). Запуск: при изменении исходных списков/скриптов в `main`, ежедневно в 03:00 UTC и вручную. GeoIP и GeoSite обновляются в 03:30 и 04:00 UTC соответственно. Все workflow можно запустить через **Actions → Run workflow**.
+`convert-lst.yml` последовательно собирает `custom-rules.json`, JSON-категории и проверяет пересечения с itdoginfo (точные и родительские совпадения). Запуск: при изменении исходных списков/скриптов в `main`, ежедневно в 03:00 UTC и вручную. GeoIP и GeoSite обновляются в 03:30 и 04:00 UTC соответственно. Все workflow можно запустить через **Actions → Run workflow**.
 
 Локальная проверка:
 
@@ -97,7 +101,7 @@ json/                автоматически сгенерированные J
 scripts/             актуальные Python-скрипты
 old/                 архив старых, больше не используемых файлов
 custom-rules.json    автоматически собранный доменный список
-delta.lst            правила, отсутствующие в проверяемых списках itdoginfo
+delta.lst            правила, не полностью покрытые проверяемыми списками itdoginfo
 duplicates.lst       найденные пересечения
 geoip_noc.dat        генерируемый GeoIP-файл
 geosite_noc.dat      генерируемый GeoSite-файл
