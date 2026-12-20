@@ -1,11 +1,10 @@
 desktopcommander.app
 
-venice.ai
-
 emblstatic.net
 embl-communications.github.io
 ebi.ac.uk
 
+# Stripe payments
 stripecdn.com
 stripe.com
 stripe.network
@@ -19,6 +18,7 @@ videos.openai.com
 http-inputs-notion.splunkcloud.com
 notionusercontent.com
 
+# Reddit
 redditstatic.com
 redd.it
 redditspace.com
@@ -28,6 +28,7 @@ reddit.com
 evolutionaryscale.ai
 biohub.ai
 
+# Claude
 downloads.intercomcdn.com
 anthropic.qualtrics.com
 claudeusercontent.com
@@ -39,6 +40,7 @@ notebooklm.google.com
 labs.google
 notebook.google.com
 
+# Openstreetmap
 tile.osm.org
 tile.openstreetmap.org
 
